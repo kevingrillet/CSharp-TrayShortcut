@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Restaure, compile puis publie Tray Shortcut dans le dossier « publish » à la racine du dépôt.
 
@@ -27,7 +27,7 @@
 .PARAMETER Autonome
     Produit une version autonome en fichier unique (~150 Mo), qui ne nécessite pas le runtime
     .NET Desktop sur le poste cible. Par défaut, la version produite est légère et exige le
-    runtime .NET 9 Desktop.
+    runtime .NET 10 Desktop.
 
 .PARAMETER Version
     Numéro de version à graver dans le binaire (ex. « 1.2.3 »). Par défaut, celui de
@@ -141,7 +141,7 @@ if (Test-Path -LiteralPath $sortieComplete) {
 }
 
 # Version autonome : tout est embarqué dans TrayShortcut.exe, rien à installer sur le poste.
-# Version légère (défaut) : le runtime .NET 9 Desktop doit être présent sur le poste.
+# Version légère (défaut) : le runtime .NET 10 Desktop doit être présent sur le poste.
 $optionsAutonomie = if ($Autonome) {
     @('--self-contained', 'true', '-p:PublishSingleFile=true')
 }

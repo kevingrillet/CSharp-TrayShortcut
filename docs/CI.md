@@ -69,26 +69,26 @@ La solution ne compile **que** sur Windows :
 
 | Projet | Cible | Compile sur Linux ? |
 | --- | --- | --- |
-| `CSharpTrayShortcut.Domain` | `net9.0` | oui |
-| `CSharpTrayShortcut.Application` | `net9.0` | oui |
-| `CSharpTrayShortcut.Tests` | `net9.0` | oui |
-| `CSharpTrayShortcut.Infrastructure` | `net9.0-windows` | non (COM, shell) |
-| `CSharpTrayShortcut.Ui` | `net9.0-windows` | non (WinForms, `System.Drawing`) |
+| `CSharpTrayShortcut.Domain` | `net10.0` | oui |
+| `CSharpTrayShortcut.Application` | `net10.0` | oui |
+| `CSharpTrayShortcut.Tests` | `net10.0` | oui |
+| `CSharpTrayShortcut.Infrastructure` | `net10.0-windows` | non (COM, shell) |
+| `CSharpTrayShortcut.Ui` | `net10.0-windows` | non (WinForms, `System.Drawing`) |
 
 Le cœur métier resterait compilable et testable sur Linux, mais **aucune tâche ne l'exploite** :
 un vert partiel se ferait passer pour un vert complet. Si le besoin s'en présentait — dépanner sans
 runner Windows —, la tâche devrait être manuelle et signalée comme partielle, à la façon du mode
 dégradé de `CSharp-ForgeWatcher`.
 
-Le SDK est installé par `actions/setup-dotnet@v4` avec `dotnet-version: 9.0.x`. Une version
-**9.0.200 minimum** est requise : le fichier solution est au format `.slnx`, que les SDK antérieurs
+Le SDK est installé par `actions/setup-dotnet@v4` avec `dotnet-version: 10.0.x`. Une version
+du SDK .NET 10 est requise : le fichier solution est au format `.slnx`, que les SDK antérieurs
 ne savent pas lire.
 
 ---
 
 ## 4. Reproduire la CI en local
 
-Prérequis : SDK .NET 9 (>= 9.0.200) sur Windows. À exécuter depuis la racine du dépôt.
+Prérequis : SDK .NET 10 sur Windows. À exécuter depuis la racine du dépôt.
 
 ```powershell
 # 1. Restauration (mêmes sources que la CI)
@@ -193,7 +193,7 @@ release GitHub avec l'archive attachée. Le numéro du tag est injecté dans les
 
 Un tag contenant un tiret (`v1.1.0-beta.1`) crée automatiquement une **préversion**.
 
-L'archive est **framework-dependent** : légère, mais le poste cible doit avoir le **runtime .NET 9
+L'archive est **framework-dependent** : légère, mais le poste cible doit avoir le **runtime .NET 10
 Desktop (x64)**. Pour un exécutable autonome, remplacer `--self-contained false` par
 `--self-contained true` dans `release.yml`, ou utiliser `.\scripts\publier.ps1 -Autonome` en local.
 

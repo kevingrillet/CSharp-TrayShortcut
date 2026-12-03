@@ -47,14 +47,14 @@ Les dépendances pointent **vers l'intérieur**, sans exception.
 
 | Couche | Peut référencer | Cible | Contient |
 |---|---|---|---|
-| `src/CSharpTrayShortcut.Domain/` | **rien** | `net9.0` | entités, objets-valeur, énumérations, clés de textes |
-| `src/CSharpTrayShortcut.Application/` | `Domain` + `Microsoft.Extensions.*.Abstractions` | `net9.0` | cas d'usage, règles, **ports** (`Abstractions/`), catalogue de textes |
-| `src/CSharpTrayShortcut.Infrastructure/` | `Application` | `net9.0-windows` | disque, COM, processus, JSON, journal |
-| `src/CSharpTrayShortcut.Ui/` | `Application` + `Infrastructure` | `net9.0-windows` | WinForms, images, racine de composition |
-| `tests/CSharpTrayShortcut.Tests/` | `Domain` + `Application` | `net9.0` | NUnit, doubles dans `Doubles/` |
+| `src/CSharpTrayShortcut.Domain/` | **rien** | `net10.0` | entités, objets-valeur, énumérations, clés de textes |
+| `src/CSharpTrayShortcut.Application/` | `Domain` + `Microsoft.Extensions.*.Abstractions` | `net10.0` | cas d'usage, règles, **ports** (`Abstractions/`), catalogue de textes |
+| `src/CSharpTrayShortcut.Infrastructure/` | `Application` | `net10.0-windows` | disque, COM, processus, JSON, journal |
+| `src/CSharpTrayShortcut.Ui/` | `Application` + `Infrastructure` | `net10.0-windows` | WinForms, images, racine de composition |
+| `tests/CSharpTrayShortcut.Tests/` | `Domain` + `Application` | `net10.0` | NUnit, doubles dans `Doubles/` |
 
 Ce que cette contrainte achète : les règles se testent sans Windows, sans disque et sans shell, et
-la suite complète s'exécute en une fraction de seconde. La cible `net9.0` de `Application` en est le
+la suite complète s'exécute en une fraction de seconde. La cible `net10.0` de `Application` en est le
 gardien : un `using System.Windows.Forms` y est une **erreur de compilation**.
 
 Interdits, avec leur remplacement :

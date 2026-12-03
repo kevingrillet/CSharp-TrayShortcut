@@ -6,9 +6,9 @@
 #
 # Pourquoi Windows et seulement Windows ?
 #   La solution contient du WinForms et de l'interopérabilité COM : les projets
-#   Infrastructure (net9.0-windows) et Ui (net9.0-windows) ne compilent pas sur Linux. On ne
+#   Infrastructure (net10.0-windows) et Ui (net10.0-windows) ne compilent pas sur Linux. On ne
 #   tente donc jamais la solution complète ailleurs que sur Windows. Le cœur métier —
-#   Domain, Application et les tests — est en net9.0 et resterait compilable sur Linux, mais
+#   Domain, Application et les tests — est en net10.0 et resterait compilable sur Linux, mais
 #   aucune tâche ne l'exploite : un vert partiel se ferait passer pour un vert complet.
 
 name: CI
@@ -50,10 +50,10 @@ jobs:
       - name: Récupération du dépôt
         uses: actions/checkout@v7
 
-      - name: Installation du SDK .NET 9
+      - name: Installation du SDK .NET 10
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
 
       # Le cache évite de retélécharger les paquets à chaque exécution.
       # La clé dépend des fichiers qui décrivent les dépendances : dès qu'une version
@@ -106,10 +106,10 @@ jobs:
       - name: Récupération du dépôt
         uses: actions/checkout@v7
 
-      - name: Installation du SDK .NET 9
+      - name: Installation du SDK .NET 10
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
 
       - name: Cache des paquets NuGet
         uses: actions/cache@v6

@@ -8,7 +8,7 @@
 |---|---|
 | **Version** | 1.0 |
 | **Statut** | Implémenté |
-| **Plateforme** | Windows 10 / 11, .NET 9 |
+| **Plateforme** | Windows 10 / 11, .NET 10 |
 | **Type** | Application de bureau résidente (zone de notification) |
 
 ---
@@ -101,7 +101,7 @@ part).
 ```
 
 **Règle de dépendance** : les flèches de référence pointent toujours vers l'intérieur. `Domain` ne
-référence rien. `Application` ne référence que `Domain` — et cible `net9.0`, ce qui fait d'un
+référence rien. `Application` ne référence que `Domain` — et cible `net10.0`, ce qui fait d'un
 `using System.Windows.Forms` une erreur de compilation. Conséquence pratique : **on teste toutes
 les règles sans Windows, sans disque et sans shell**.
 

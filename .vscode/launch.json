@@ -9,7 +9,7 @@
       "type": "coreclr",
       "request": "launch",
       "preLaunchTask": "build",
-      "program": "${workspaceFolder}/src/CSharpTrayShortcut.Ui/bin/Debug/net9.0-windows/TrayShortcut.exe",
+      "program": "${workspaceFolder}/src/CSharpTrayShortcut.Ui/bin/Debug/net10.0-windows/TrayShortcut.exe",
       "args": [],
       "cwd": "${workspaceFolder}/src/CSharpTrayShortcut.Ui",
       "console": "internalConsole",

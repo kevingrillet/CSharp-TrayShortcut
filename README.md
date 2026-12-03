@@ -55,7 +55,7 @@ surveillé.*
 
 ## Démarrage rapide
 
-**Prérequis** : Windows 10 ou 11, et le [runtime .NET 9 Desktop (x64)](https://dotnet.microsoft.com/download/dotnet/9.0).
+**Prérequis** : Windows 10 ou 11, et le [runtime .NET 10 Desktop (x64)](https://dotnet.microsoft.com/download/dotnet/10.0).
 La version autonome n'en a pas besoin.
 
 1. Télécharger l'archive de la
@@ -164,7 +164,7 @@ tests/
   CSharpTrayShortcut.Tests/           NUnit
 ```
 
-`Domain` et `Application` ciblent `net9.0` et non `net9.0-windows` : un `using
+`Domain` et `Application` ciblent `net10.0` et non `net10.0-windows` : un `using
 System.Windows.Forms` y est une **erreur de compilation**. La règle d'architecture est donc vérifiée
 par le compilateur, pas par la relecture.
 
@@ -207,7 +207,7 @@ dotnet test   CSharp-TrayShortcut.slnx
 ## Publier une version
 
 ```powershell
-.\scripts\publier.ps1              # version légère (runtime .NET 9 Desktop requis)
+.\scripts\publier.ps1              # version légère (runtime .NET 10 Desktop requis)
 .\scripts\publier.ps1 -Autonome    # exécutable unique, aucun runtime à installer
 ```
 

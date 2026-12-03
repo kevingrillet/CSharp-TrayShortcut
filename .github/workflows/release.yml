@@ -35,10 +35,10 @@ jobs:
       - name: Récupération du dépôt
         uses: actions/checkout@v7
 
-      - name: Installation du SDK .NET 9
+      - name: Installation du SDK .NET 10
         uses: actions/setup-dotnet@v6
         with:
-          dotnet-version: 9.0.x
+          dotnet-version: 10.0.x
 
       # « v1.2.0 » -> « 1.2.0 ». Le numéro sert à -p:Version et au nom de l'archive.
       - name: Déduction du numéro de version
@@ -60,7 +60,7 @@ jobs:
         run: dotnet test ${{ env.SOLUTION }} --no-build -c Release
 
       # Framework-dependent : archive légère, mais le poste cible doit avoir le runtime
-      # .NET 9 Desktop (x64). Pour un exécutable autonome, passer --self-contained true.
+      # .NET 10 Desktop (x64). Pour un exécutable autonome, passer --self-contained true.
       - name: Publication de l'interface
         run: >
           dotnet publish src/CSharpTrayShortcut.Ui

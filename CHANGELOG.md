@@ -51,6 +51,8 @@ installée n'importe où.
 
 ### Modifié
 
+- Compiler avec .NET 10 LTS et les dépendances Microsoft 10.x. La distribution légère requiert le runtime .NET 10 Desktop (x64).
+
 - **La configuration vit désormais dans `%APPDATA%\TrayShortcut\config.json`**
   ([ADR-0002](docs/adr/0002-donnees-dans-appdata.md)), et non plus à côté de l'exécutable.
   L'application fonctionne donc installée sous `Program Files`, la configuration survit au
